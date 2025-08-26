@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Pixel Fighter - Jeu de Combat 2D</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Zone d'information en haut -->
+        <div id="ui-top">
+            <div id="health-bars">
+                <div class="health-container">
+                    <div class="health-label">JOUEUR</div>
+                    <div class="health-bar">
+                        <div id="player-health" class="health-fill player-health"></div>
+                    </div>
+                    <div class="health-text"><span id="player-hp">100</span>/100</div>
+                </div>
+                <div id="timer-container">
+                    <div id="timer">60</div>
+                    <div id="level-indicator">Niveau 1</div>
+                </div>
+                <div class="health-container">
+                    <div class="health-label">IA</div>
+                    <div class="health-bar">
+                        <div id="ai-health" class="health-fill ai-health"></div>
+                    </div>
+                    <div class="health-text"><span id="ai-hp">100</span>/100</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Zone de combat au centre -->
+        <div id="game-area">
+            <canvas id="game-canvas" width="320" height="240"></canvas>
+            <div id="game-messages">
+                <div id="round-message"></div>
+                <div id="result-message"></div>
+            </div>
+        </div>
+
+        <!-- Contrôles en bas -->
+        <div id="controls">
+            <div id="dpad">
+                <div class="dpad-row">
+                    <button id="btn-up" class="dpad-btn">↑</button>
+                </div>
+                <div class="dpad-row">
+                    <button id="btn-left" class="dpad-btn">←</button>
+                    <div class="dpad-center"></div>
+                    <button id="btn-right" class="dpad-btn">→</button>
+                </div>
+                <div class="dpad-row">
+                    <button id="btn-down" class="dpad-btn">↓</button>
+                </div>
+            </div>
+            <div id="action-buttons">
+                <button id="btn-a" class="action-btn btn-punch">A<br><span>BRAS</span></button>
+                <button id="btn-b" class="action-btn btn-kick">B<br><span>PIED</span></button>
+            </div>
+        </div>
+
+        <div id="menu-overlay">
+            <div id="start-menu">
+                <h1>PIXEL FIGHTER</h1>
+                <p>Utilisez A (bras rapide) et B (pied fort)<br>+ les touches directionnelles</p>
+                <button id="start-btn" class="menu-btn">COMMENCER</button>
+                <div id="difficulty-info">
+                    <p>5 niveaux de difficulté croissante</p>
+                    <p>60 secondes par combat</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="src/animations.js"></script>
+    <script src="src/player.js"></script>
+    <script src="src/ai.js"></script>
+    <script src="src/ui.js"></script>
+    <script src="src/game.js"></script>
+    <script src="src/main.js"></script>
+</body>
+</html>
